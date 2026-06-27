@@ -1,0 +1,107 @@
+[
+  {
+    "objectID": "data_quality_report.html",
+    "href": "data_quality_report.html",
+    "title": "Gapminder 데이터 품질 점검 보고서",
+    "section": "",
+    "text": "대상 파일: data/gapminder.csv\n점검 스크립트: code/clean.R\n정리 결과 파일: data/gapminder_clean.csv\n점검일: 2026-06-27"
+  },
+  {
+    "objectID": "data_quality_report.html#요약",
+    "href": "data_quality_report.html#요약",
+    "title": "Gapminder 데이터 품질 점검 보고서",
+    "section": "1. 요약",
+    "text": "1. 요약\n데이터 품질이 매우 양호합니다. 결측치, 중복, 범위 이상치, 문자열 공백 문제가 전혀 발견되지 않았으며, 모든 국가가 동일한 수의 관측치를 가진 균형 패널(balanced panel) 구조입니다.\n\n\n\n항목\n결과\n판정\n\n\n\n\n행 / 열\n1,704행 × 6열\n—\n\n\n결측치(NA)\n0개\n✅\n\n\n완전 중복 행\n0개\n✅\n\n\n(country, year) 키 중복\n0개\n✅\n\n\n범위 이상치\n없음\n✅\n\n\n문자열 공백 / 빈값\n없음\n✅\n\n\n패널 균형\n142개국 × 12관측치\n✅"
+  },
+  {
+    "objectID": "data_quality_report.html#데이터-구조-스키마",
+    "href": "data_quality_report.html#데이터-구조-스키마",
+    "title": "Gapminder 데이터 품질 점검 보고서",
+    "section": "2. 데이터 구조 (스키마)",
+    "text": "2. 데이터 구조 (스키마)\n\n\n\n컬럼\n타입\n설명\n\n\n\n\ncountry\ncharacter\n국가명\n\n\nyear\ninteger\n연도 (5년 간격)\n\n\npop\nnumeric\n인구\n\n\ncontinent\ncharacter\n대륙\n\n\nlifeExp\nnumeric\n기대수명 (세)\n\n\ngdpPercap\nnumeric\n1인당 GDP\n\n\n\n기대 스키마와 모든 컬럼이 일치하며, 누락/추가 컬럼이 없습니다."
+  },
+  {
+    "objectID": "data_quality_report.html#결측치-점검",
+    "href": "data_quality_report.html#결측치-점검",
+    "title": "Gapminder 데이터 품질 점검 보고서",
+    "section": "3. 결측치 점검",
+    "text": "3. 결측치 점검\n모든 컬럼의 결측치(NA) 개수가 0입니다.\n\n\n\ncountry\nyear\npop\ncontinent\nlifeExp\ngdpPercap\n\n\n\n\n0\n0\n0\n0\n0\n0\n\n\n\n총 결측치: 0개"
+  },
+  {
+    "objectID": "data_quality_report.html#중복-점검",
+    "href": "data_quality_report.html#중복-점검",
+    "title": "Gapminder 데이터 품질 점검 보고서",
+    "section": "4. 중복 점검",
+    "text": "4. 중복 점검\n\n완전 중복 행: 0개\n(country, year) 자연 키 중복: 0개\n\n각 국가-연도 조합이 유일하게 한 번씩만 등장합니다."
+  },
+  {
+    "objectID": "data_quality_report.html#수치형-컬럼-요약-및-범위-검증",
+    "href": "data_quality_report.html#수치형-컬럼-요약-및-범위-검증",
+    "title": "Gapminder 데이터 품질 점검 보고서",
+    "section": "5. 수치형 컬럼 요약 및 범위 검증",
+    "text": "5. 수치형 컬럼 요약 및 범위 검증\n\n\n\n통계량\nyear\npop\nlifeExp\ngdpPercap\n\n\n\n\nMin\n1952\n60,010\n23.60\n241.2\n\n\n1st Qu.\n1966\n2,794,000\n48.20\n1,202.1\n\n\nMedian\n1980\n7,024,000\n60.71\n3,531.8\n\n\nMean\n1980\n29,600,000\n59.47\n7,215.3\n\n\n3rd Qu.\n1993\n19,590,000\n70.85\n9,325.5\n\n\nMax\n2007\n1,319,000,000\n82.60\n113,523.1\n\n\n\n범위 검증 결과 — 모두 정상:\n\nyear: 모든 값이 [1800, 2100] 범위 내 ✅\npop: 모든 값이 [0, Inf] 범위 내 ✅\nlifeExp: 모든 값이 [0, 120] 범위 내 ✅\ngdpPercap: 모든 값이 [0, Inf] 범위 내 ✅"
+  },
+  {
+    "objectID": "data_quality_report.html#범주형-컬럼-점검",
+    "href": "data_quality_report.html#범주형-컬럼-점검",
+    "title": "Gapminder 데이터 품질 점검 보고서",
+    "section": "6. 범주형 컬럼 점검",
+    "text": "6. 범주형 컬럼 점검\n대륙별 관측치 분포:\n\n\n\n대륙\n관측치 수\n국가 수\n\n\n\n\nAfrica\n624\n52\n\n\nAmericas\n300\n25\n\n\nAsia\n396\n33\n\n\nEurope\n360\n30\n\n\nOceania\n24\n2\n\n\n\n\n고유 국가 수: 142개\n연도 범위: 1952 ~ 2007 (5년 간격, 고유 12개 연도)\n패널 구조: 모든 국가가 동일하게 12개 관측치 보유 → 균형 패널 ✅"
+  },
+  {
+    "objectID": "data_quality_report.html#문자열-공백-점검",
+    "href": "data_quality_report.html#문자열-공백-점검",
+    "title": "Gapminder 데이터 품질 점검 보고서",
+    "section": "7. 문자열 공백 점검",
+    "text": "7. 문자열 공백 점검\n\n\n\n컬럼\n앞뒤 공백\n빈 문자열\n\n\n\n\ncountry\n0\n0\n\n\ncontinent\n0\n0"
+  },
+  {
+    "objectID": "data_quality_report.html#정리cleaning-작업-결과",
+    "href": "data_quality_report.html#정리cleaning-작업-결과",
+    "title": "Gapminder 데이터 품질 점검 보고서",
+    "section": "8. 정리(Cleaning) 작업 결과",
+    "text": "8. 정리(Cleaning) 작업 결과\ncode/clean.R은 점검 후 다음 정리 작업을 수행하여 data/gapminder_clean.csv로 저장했습니다.\n\n문자열 앞뒤 공백 제거 (해당 없음)\n완전 중복 행 제거: 0행\ncountry, year 기준 정렬 적용\n최종 저장: 1,704행\n\n원본 데이터가 이미 깨끗하여 실질적인 내용 변화는 정렬뿐입니다."
+  },
+  {
+    "objectID": "data_quality_report.html#결론",
+    "href": "data_quality_report.html#결론",
+    "title": "Gapminder 데이터 품질 점검 보고서",
+    "section": "9. 결론",
+    "text": "9. 결론\nGapminder 데이터셋은 분석에 바로 사용 가능한 수준의 높은 품질을 갖추고 있습니다. 별도의 보정이나 결측치 처리 없이 통계 분석 및 시각화에 활용할 수 있습니다."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Gapminder 데이터 분석 프로젝트",
+    "section": "",
+    "text": "Gapminder 데이터셋(142개국, 1952–2007년)을 다운로드·정제하고 탐색적으로 분석한 재현가능한 Quarto 프로젝트입니다."
+  },
+  {
+    "objectID": "index.html#문서",
+    "href": "index.html#문서",
+    "title": "Gapminder 데이터 분석 프로젝트",
+    "section": "문서",
+    "text": "문서\n\n데이터 품질 점검 보고서 — 결측치·중복·범위·균형 패널 검증\nEDA 보고서 — 인구가중 분석, 기대수명 급락 사건, 수렴/발산, 회귀 잔차 이상치\nEDA 대시보드 — 핵심 지표와 차트를 한눈에 보는 대시보드"
+  },
+  {
+    "objectID": "index.html#프로젝트-구조",
+    "href": "index.html#프로젝트-구조",
+    "title": "Gapminder 데이터 분석 프로젝트",
+    "section": "프로젝트 구조",
+    "text": "프로젝트 구조\ngapminder/\n├── _quarto.yml              # Quarto 프로젝트 설정 (출력: docs/)\n├── index.qmd                # 이 페이지\n├── data_quality_report.qmd  # 품질 점검 보고서\n├── eda_report.qmd           # EDA 보고서\n├── eda_dashboard.qmd        # EDA 대시보드\n├── code/                    # R 분석 스크립트\n│   ├── clean.R              #   데이터 품질 점검 + 정제\n│   └── eda.R                #   탐색적 분석 + 그림 생성\n├── data/                    # 데이터\n│   ├── gapminder.csv        #   원본\n│   └── gapminder_clean.csv  #   정제본\n├── figures/                 # eda.R 가 생성한 그림 (소스 자산)\n└── docs/                    # 렌더링 출력물 (이 사이트, figures 복사 포함)"
+  },
+  {
+    "objectID": "index.html#재현-방법",
+    "href": "index.html#재현-방법",
+    "title": "Gapminder 데이터 분석 프로젝트",
+    "section": "재현 방법",
+    "text": "재현 방법\n프로젝트 루트에서 실행:\n# 1) 데이터 품질 점검 + 정제 (data/gapminder_clean.csv 생성)\nRscript code/clean.R\n\n# 2) 탐색적 분석 + 그림 생성 (docs/figures/ 생성)\nRscript code/eda.R\n\n# 3) 전체 사이트 렌더링 (docs/ 에 HTML 출력)\nquarto render"
+  },
+  {
+    "objectID": "eda_report.html",
+    "href": "eda_report.html",
+    "title": "Gapminder 탐색적 데이터 분석 보고서",
+    "section": "",
+    "text": "데이터: gapminder.csv — 1704개 관측치, 142개국, 1952–2007년 (5년 간격 12개 연도). 이 보고서는 Quarto로 작성되어 데이터가 갱신되면 모든 표·그림이 자동으로 다시 계산됩니다.\n\n\n1 핵심 요약\n\n단순평균은 사람을 왜곡한다. 국가당 1표 평균 대신 인구가중 평균을 보면 세계 기대수명 추세의 해석이 달라진다(섹션 3).\n“기대수명은 단조 증가”는 착시다. 전 세계 평균은 올랐지만 국가 단위로는 수백 건의 급락이 있었다 — 르완다 학살, 사하라 이남 HIV/AIDS, 크메르루주(섹션 5).\n성장에는 패자가 있다. 여러 나라가 1952년보다 더 가난해졌다(섹션 6).\n건강은 수렴, 소득은 발산. 기대수명 격차는 좁아지는데 소득 격차는 벌어진다(섹션 7).\n소득만으로 건강이 정해지지 않는다. 베트남·쿠바는 저소득 고건강, 적도기니·보츠와나는 고소득 저건강(섹션 8).\n\n\n\n2 분포 진단: 왜 로그 변환인가\n\n\n코드 보기\ndata.frame(\n  변수 = c(\"lifeExp\", \"pop\", \"gdpPercap\", \"log(pop)\", \"log(gdpPercap)\"),\n  왜도 = round(c(skewness(df$lifeExp), skewness(df$pop), skewness(df$gdpPercap),\n                 skewness(log(df$pop)), skewness(log(df$gdpPercap))), 3)\n)\n\n\n\n\n표 1: 변수별 왜도(skewness). 1에 가까울수록 대칭.\n\n\n\n\n\n\n\n변수\n왜도\n\n\n\n\nlifeExp\n-0.252\n\n\npop\n8.333\n\n\ngdpPercap\n3.847\n\n\nlog(pop)\n0.077\n\n\nlog(gdpPercap)\n0.114\n\n\n\n\n\n\n\n\n\npop과 gdpPercap은 강하게 우측으로 치우쳐 있다(왜도 ≫ 1). 로그 변환하면 거의 대칭이 되므로, 이후 소득은 log(gdpPercap) 기준으로 분석한다.\n\n\n3 인구가중 vs 단순평균\n국가당 1표(단순평균)와 사람당 1표(인구가중)는 다른 이야기를 한다.\n\n\n코드 보기\ngw &lt;- data.frame(\n  연도     = years,\n  단순평균 = sapply(years, function(y) mean(df$lifeExp[df$year == y])),\n  인구가중 = sapply(years, function(y) {\n    s &lt;- df[df$year == y, ]; weighted.mean(s$lifeExp, s$pop)\n  })\n)\ngw$차이 &lt;- gw$인구가중 - gw$단순평균\nkable(gw, digits = 2)\n\n\n\n\n표 2: 세계 평균 기대수명: 단순평균 vs 인구가중평균\n\n\n\n\n\n\n연도\n단순평균\n인구가중\n차이\n\n\n\n\n1952\n49.06\n48.94\n-0.11\n\n\n1957\n51.51\n52.12\n0.61\n\n\n1962\n53.61\n52.32\n-1.28\n\n\n1967\n55.68\n56.98\n1.31\n\n\n1972\n57.65\n59.51\n1.87\n\n\n1977\n59.57\n61.24\n1.67\n\n\n1982\n61.53\n62.88\n1.35\n\n\n1987\n63.21\n64.42\n1.20\n\n\n1992\n64.16\n65.65\n1.49\n\n\n1997\n65.01\n66.85\n1.83\n\n\n2002\n65.69\n67.84\n2.14\n\n\n2007\n67.01\n68.92\n1.91\n\n\n\n\n\n\n\n\n\n\n코드 보기\nplot(gw$연도, gw$단순평균, type = \"o\", pch = 16, lwd = 2, col = \"#377EB8\",\n     ylim = range(gw$단순평균, gw$인구가중),\n     xlab = \"연도\", ylab = \"세계 평균 기대수명 (세)\")\nlines(gw$연도, gw$인구가중, type = \"o\", pch = 17, lwd = 2, col = \"#E41A1C\")\nlegend(\"bottomright\", c(\"단순평균(국가당 1표)\", \"인구가중(사람당 1표)\"),\n       col = c(\"#377EB8\", \"#E41A1C\"), pch = c(16, 17), lwd = 2, bty = \"n\")\n\n\n\n\n\n\n\n\n그림 1: 단순평균은 인구대국의 빠른 개선을 과소반영한다.\n\n\n\n\n\n2007년 인구가중 평균은 단순평균보다 약 1.9세 높다. 인구 많은 중국·인도가 빠르게 개선되며 “사람 기준” 세계 평균을 끌어올렸기 때문이다.\n\n\n4 대륙별 변화: 1952 → 2007\n\n\n코드 보기\nchg &lt;- data.frame(대륙 = continents)\nchg$수명_시작 &lt;- sapply(continents, function(c) mean(d1$lifeExp[d1$continent == c]))\nchg$수명_종료 &lt;- sapply(continents, function(c) mean(d2$lifeExp[d2$continent == c]))\nchg$수명_증가 &lt;- chg$수명_종료 - chg$수명_시작\nchg$GDP_시작  &lt;- sapply(continents, function(c) mean(d1$gdpPercap[d1$continent == c]))\nchg$GDP_종료  &lt;- sapply(continents, function(c) mean(d2$gdpPercap[d2$continent == c]))\nchg$GDP배수   &lt;- chg$GDP_종료 / chg$GDP_시작\nkable(chg, digits = c(0, 1, 1, 1, 0, 0, 1))\n\n\n\n\n표 3: 대륙별 기대수명·소득의 55년 변화\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n대륙\n수명_시작\n수명_종료\n수명_증가\nGDP_시작\nGDP_종료\nGDP배수\n\n\n\n\nAfrica\n39.1\n54.8\n15.7\n1253\n3089\n2.5\n\n\nAmericas\n53.3\n73.6\n20.3\n4079\n11003\n2.7\n\n\nAsia\n46.3\n70.7\n24.4\n5195\n12473\n2.4\n\n\nEurope\n64.4\n77.6\n13.2\n5661\n25054\n4.4\n\n\nOceania\n69.3\n80.7\n11.5\n10298\n29810\n2.9\n\n\n\n\n\n\n\n\n아시아는 기대수명이 가장 크게 올랐고(+24세 내외), 유럽은 소득 증가 배수가 가장 크다. 아프리카는 출발점도 낮고 개선폭도 작아 격차가 고착된다.\n\n\n5 “단조 증가”라는 착시: 기대수명 급락\n전 세계 평균만 보면 보이지 않는, 국가 단위의 붕괴를 찾는다.\n\n\n코드 보기\ndf$수명변화 &lt;- ave(df$lifeExp, df$country, FUN = function(x) c(NA, diff(x)))\ndeclines &lt;- df[!is.na(df$수명변화) & df$수명변화 &lt; 0,\n               c(\"country\", \"continent\", \"year\", \"lifeExp\", \"수명변화\")]\ndeclines &lt;- declines[order(declines$수명변화), ]\nn_dec &lt;- nrow(declines)\nkable(head(declines, 10), digits = 2, row.names = FALSE)\n\n\n\n\n표 4: 가장 심한 기대수명 하락 10건 (연속 5년 구간)\n\n\n\n\n\n\ncountry\ncontinent\nyear\nlifeExp\n수명변화\n\n\n\n\nRwanda\nAfrica\n1992\n23.60\n-20.42\n\n\nZimbabwe\nAfrica\n1997\n46.81\n-13.57\n\n\nLesotho\nAfrica\n2002\n44.59\n-10.96\n\n\nSwaziland\nAfrica\n2002\n43.87\n-10.42\n\n\nBotswana\nAfrica\n1997\n52.56\n-10.19\n\n\nCambodia\nAsia\n1977\n31.22\n-9.10\n\n\nNamibia\nAfrica\n2002\n51.48\n-7.43\n\n\nSouth Africa\nAfrica\n2002\n53.37\n-6.87\n\n\nZimbabwe\nAfrica\n2002\n39.99\n-6.82\n\n\nChina\nAsia\n1962\n44.50\n-6.05\n\n\n\n\n\n\n\n\n전체 1562개 구간 중 102건이 하락이었다. 르완다는 한 구간에 -20세(1990년대 학살), 짐바브웨·보츠와나·남아공은 HIV/AIDS, 캄보디아는 크메르루주의 영향이다.\n\n\n코드 보기\nhighlight &lt;- intersect(c(\"Rwanda\", \"Zimbabwe\", \"South Africa\", \"Cambodia\", \"Botswana\"),\n                       df$country)\nplot(NA, xlim = range(years), ylim = range(df$lifeExp),\n     xlab = \"연도\", ylab = \"기대수명 (세)\")\nfor (c in unique(df$country)) {\n  s &lt;- df[df$country == c, ]; lines(s$year, s$lifeExp, col = \"grey85\")\n}\nhcols &lt;- palette_cols[seq_along(highlight)]\nfor (i in seq_along(highlight)) {\n  s &lt;- df[df$country == highlight[i], ]\n  lines(s$year, s$lifeExp, col = hcols[i], lwd = 2.5, type = \"o\", pch = 16)\n}\nlegend(\"bottomright\", legend = highlight, col = hcols, lwd = 2.5, pch = 16, bty = \"n\")\n\n\n\n\n\n\n\n\n그림 2: 회색은 전체 국가, 색칠은 대표적 급락 사례.\n\n\n\n\n\n\n\n6 성장의 승자와 패자\n\n\n코드 보기\ng &lt;- merge(d1[, c(\"country\", \"continent\", \"gdpPercap\")],\n           d2[, c(\"country\", \"gdpPercap\")], by = \"country\",\n           suffixes = c(\"_시작\", \"_종료\"))\ng$CAGR &lt;- (g$gdpPercap_종료 / g$gdpPercap_시작)^(1 / span) - 1\ng &lt;- g[order(-g$CAGR), ]\nn_poorer &lt;- sum(g$gdpPercap_종료 &lt; g$gdpPercap_시작)\n\nshow_g &lt;- function(d) {\n  data.frame(국가 = d$country, 대륙 = d$continent,\n             GDP_시작 = round(d$gdpPercap_시작), GDP_종료 = round(d$gdpPercap_종료),\n             연평균성장 = paste0(round(d$CAGR * 100, 1), \"%\"))\n}\n\n\n\n\n코드 보기\nkable(show_g(head(g, 5)), row.names = FALSE)\n\n\n\n\n표 5: 1인당 GDP 성장 상위 5개국 (CAGR)\n\n\n\n\n\n\n국가\n대륙\nGDP_시작\nGDP_종료\n연평균성장\n\n\n\n\nEquatorial Guinea\nAfrica\n376\n12154\n6.5%\n\n\nTaiwan\nAsia\n1207\n28718\n5.9%\n\n\nKorea, Rep.\nAsia\n1031\n23348\n5.8%\n\n\nSingapore\nAsia\n2315\n47143\n5.6%\n\n\nBotswana\nAfrica\n851\n12570\n5%\n\n\n\n\n\n\n\n\n\n\n코드 보기\nkable(show_g(tail(g, 5)), row.names = FALSE)\n\n\n\n\n표 6: 더 가난해진 나라들 — 성장 하위 5개국\n\n\n\n\n\n\n국가\n대륙\nGDP_시작\nGDP_종료\n연평균성장\n\n\n\n\nLiberia\nAfrica\n576\n415\n-0.6%\n\n\nCentral African Republic\nAfrica\n1071\n706\n-0.8%\n\n\nHaiti\nAmericas\n1840\n1202\n-0.8%\n\n\nKuwait\nAsia\n108382\n47307\n-1.5%\n\n\nCongo, Dem. Rep.\nAfrica\n781\n278\n-1.9%\n\n\n\n\n\n\n\n\n동아시아(대만·한국·싱가포르)는 연 5–6% 복리 성장의 기적을 보였다. 반면 12개국은 2007년에 1952년보다 더 가난했다(콩고민주공화국 등).\n\n\n코드 보기\ng2 &lt;- g[order(g$CAGR), ]\ncols &lt;- ifelse(g2$CAGR &lt; 0, \"#E41A1C\", col_map[g2$continent])\nbarplot(g2$CAGR * 100, col = cols, border = NA,\n        xlab = \"국가 (성장률 오름차순)\", ylab = \"연평균 GDP 성장률 (%)\")\nabline(h = 0, lwd = 1)\n\n\n\n\n\n\n\n\n그림 3: 빨강 막대 = 마이너스 성장(더 가난해진 나라).\n\n\n\n\n\n\n\n7 건강은 수렴, 소득은 발산\n세계가 평등해지는지 묻는다 — 답은 변수마다 다르다.\n\n\n코드 보기\nconv &lt;- data.frame(\n  연도 = years,\n  수명_표준편차 = sapply(years, function(y) sd(df$lifeExp[df$year == y])),\n  로그GDP_표준편차 = sapply(years, function(y) sd(log(df$gdpPercap[df$year == y]))),\n  GDP_최고최저배수 = sapply(years, function(y) {\n    s &lt;- df$gdpPercap[df$year == y]; max(s) / min(s)\n  })\n)\nkable(conv, digits = c(0, 2, 3, 0))\n\n\n\n\n표 7: 국가 간 격차의 시간 변화\n\n\n\n\n\n\n연도\n수명_표준편차\n로그GDP_표준편차\nGDP_최고최저배수\n\n\n\n\n1952\n12.23\n1.035\n363\n\n\n1957\n12.23\n1.063\n338\n\n\n1962\n12.10\n1.084\n269\n\n\n1967\n11.72\n1.125\n232\n\n\n1972\n11.38\n1.183\n306\n\n\n1977\n11.23\n1.210\n160\n\n\n1982\n10.77\n1.216\n79\n\n\n1987\n10.56\n1.253\n82\n\n\n1992\n11.23\n1.277\n101\n\n\n1997\n11.56\n1.312\n132\n\n\n2002\n12.28\n1.330\n185\n\n\n2007\n12.07\n1.356\n178\n\n\n\n\n\n\n\n\n\n\n코드 보기\npar(mar = c(5, 4, 2, 5))\nplot(conv$연도, conv$수명_표준편차, type = \"o\", pch = 16, lwd = 2, col = \"#4DAF4A\",\n     xlab = \"연도\", ylab = \"기대수명 국가간 표준편차 (세)\")\npar(new = TRUE)\nplot(conv$연도, conv$GDP_최고최저배수, type = \"o\", pch = 17, lwd = 2, col = \"#984EA3\",\n     axes = FALSE, xlab = \"\", ylab = \"\")\naxis(4); mtext(\"GDP 최고/최저 배수\", side = 4, line = 3)\nlegend(\"topright\", c(\"수명 표준편차(좌)\", \"GDP 최고/최저 배수(우)\"),\n       col = c(\"#4DAF4A\", \"#984EA3\"), pch = c(16, 17), lwd = 2, bty = \"n\")\n\n\n\n\n\n\n\n\n그림 4: 기대수명 표준편차(좌)는 줄고, 소득 격차 배수(우)는 벌어진다.\n\n\n\n\n\n기대수명은 후발국이 따라잡으며 수렴하는 반면, 로그소득 표준편차는 꾸준히 커져 발산한다.\n\n\n8 소득 대비 과대·과소 성취\n2007년 lifeExp ~ log(gdpPercap) 회귀의 잔차로, 소득 수준 대비 건강이 유달리 좋거나 나쁜 나라를 찾는다.\n\n\n코드 보기\nfit &lt;- lm(lifeExp ~ log(gdpPercap), data = d2)\nd2$잔차 &lt;- residuals(fit)\nov &lt;- d2[order(-d2$잔차), ]\nshow_r &lt;- function(d) data.frame(\n  국가 = d$country, 대륙 = d$continent,\n  lifeExp = round(d$lifeExp, 1), gdpPercap = round(d$gdpPercap),\n  잔차 = round(d$잔차, 1))\nr2 &lt;- summary(fit)$r.squared\n\n\n회귀식: lifeExp = 4.9 + 7.2 × log(gdpPercap), \\(R^2\\) = 0.654.\n\n\n코드 보기\nkable(show_r(head(ov, 5)), row.names = FALSE)\n\n\n\n\n표 8: 소득 대비 기대수명이 높은 나라 (과대성취)\n\n\n\n\n\n\n국가\n대륙\nlifeExp\ngdpPercap\n잔차\n\n\n\n\nVietnam\nAsia\n74.2\n2442\n13.1\n\n\nNicaragua\nAmericas\n72.9\n2749\n10.9\n\n\nWest Bank and Gaza\nAsia\n73.4\n3025\n10.7\n\n\nComoros\nAfrica\n65.2\n986\n10.5\n\n\nKorea, Dem. Rep.\nAsia\n67.3\n1593\n9.2\n\n\n\n\n\n\n\n\n\n\n코드 보기\nkable(show_r(tail(ov, 5)), row.names = FALSE)\n\n\n\n\n표 9: 소득 대비 기대수명이 낮은 나라 (과소성취)\n\n\n\n\n\n\n국가\n대륙\nlifeExp\ngdpPercap\n잔차\n\n\n\n\nEquatorial Guinea\nAfrica\n51.6\n12154\n-21.1\n\n\nSouth Africa\nAfrica\n49.3\n9270\n-21.4\n\n\nBotswana\nAfrica\n50.7\n12570\n-22.2\n\n\nAngola\nAfrica\n42.7\n4797\n-23.3\n\n\nSwaziland\nAfrica\n39.6\n4513\n-25.9\n\n\n\n\n\n\n\n\n\n\n코드 보기\nplot(d2$gdpPercap, d2$lifeExp, log = \"x\", col = col_map[d2$continent], pch = 19,\n     cex = sqrt(d2$pop) / 25000,\n     xlab = \"1인당 GDP (로그)\", ylab = \"기대수명 (세)\")\nxseq &lt;- seq(min(d2$gdpPercap), max(d2$gdpPercap), length.out = 200)\nlines(xseq, predict(fit, newdata = data.frame(gdpPercap = xseq)), lwd = 2, lty = 2)\nlab &lt;- rbind(head(ov, 3), tail(ov, 3))\ntext(lab$gdpPercap, lab$lifeExp, lab$country, cex = 0.7, pos = 3)\nlegend(\"bottomright\", legend = continents, col = col_map[continents], pch = 19, bty = \"n\")\n\n\n\n\n\n\n\n\n그림 5: 점선=회귀선, 점 크기=인구. 회귀선 위/아래로 멀수록 이상치.\n\n\n\n\n\n베트남·니카라과는 낮은 소득에도 건강이 양호하고(공공보건 투자), 적도기니·보츠와나·남아공은 높은 소득에도 수명이 낮다(자원편중·불평등·HIV).\n\n\n9 결론 및 후속 분석\n이 분석은 단순 요약 통계가 가릴 수 있는 구조를 드러냈다:\n\n해석은 가중치에 좌우된다 — 사람 기준(인구가중) 통계를 병행해야 한다.\n평균은 위기를 숨긴다 — 국가 단위 급락은 별도로 추적해야 한다.\n수렴과 발산이 공존한다 — 건강과 소득은 다른 궤적을 그린다.\n\n후속으로 권장하는 분석:\n\n패널 회귀 lifeExp ~ log(gdpPercap) + factor(continent) + year (고정효과)\n수렴 검정 — 초기 수준과 이후 성장률의 음의 상관(β-수렴) 정식 검정\n이상치 심층 사례연구 — 베트남·보츠와나 등의 소득 외 결정요인\n\n\n\n\n\n\n\n\n노트\n\n\n\n재현 방법: 프로젝트 루트 또는 document/에서 quarto render document/eda_report.qmd 를 실행하면 됩니다."
+  }
+]

@@ -1,0 +1,47 @@
+---
+title: "Gapminder 데이터 분석 프로젝트"
+lang: ko
+---
+
+Gapminder 데이터셋(142개국, 1952–2007년)을 다운로드·정제하고 탐색적으로 분석한
+재현가능한 Quarto 프로젝트입니다.
+
+## 문서
+
+- [**데이터 품질 점검 보고서**](data_quality_report.qmd) — 결측치·중복·범위·균형 패널 검증
+- [**EDA 보고서**](eda_report.qmd) — 인구가중 분석, 기대수명 급락 사건, 수렴/발산, 회귀 잔차 이상치
+- [**EDA 대시보드**](eda_dashboard.qmd) — 핵심 지표와 차트를 한눈에 보는 대시보드
+
+## 프로젝트 구조
+
+```
+gapminder/
+├── _quarto.yml              # Quarto 프로젝트 설정 (출력: docs/)
+├── index.qmd                # 이 페이지
+├── data_quality_report.qmd  # 품질 점검 보고서
+├── eda_report.qmd           # EDA 보고서
+├── eda_dashboard.qmd        # EDA 대시보드
+├── code/                    # R 분석 스크립트
+│   ├── clean.R              #   데이터 품질 점검 + 정제
+│   └── eda.R                #   탐색적 분석 + 그림 생성
+├── data/                    # 데이터
+│   ├── gapminder.csv        #   원본
+│   └── gapminder_clean.csv  #   정제본
+├── figures/                 # eda.R 가 생성한 그림 (소스 자산)
+└── docs/                    # 렌더링 출력물 (이 사이트, figures 복사 포함)
+```
+
+## 재현 방법
+
+프로젝트 루트에서 실행:
+
+```bash
+# 1) 데이터 품질 점검 + 정제 (data/gapminder_clean.csv 생성)
+Rscript code/clean.R
+
+# 2) 탐색적 분석 + 그림 생성 (docs/figures/ 생성)
+Rscript code/eda.R
+
+# 3) 전체 사이트 렌더링 (docs/ 에 HTML 출력)
+quarto render
+```

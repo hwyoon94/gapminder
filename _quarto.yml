@@ -1,0 +1,31 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - figures/        # code/eda.R 가 생성한 그림을 docs/figures 로 복사
+  render:
+    - index.qmd
+    - data_quality_report.qmd
+    - eda_report.qmd
+    - eda_dashboard.qmd
+
+website:
+  title: "Gapminder 데이터 분석"
+  navbar:
+    left:
+      - href: index.qmd
+        text: 홈
+      - href: data_quality_report.qmd
+        text: 데이터 품질
+      - href: eda_report.qmd
+        text: EDA 보고서
+      - href: eda_dashboard.qmd
+        text: 대시보드
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    embed-resources: true
+
+lang: ko
