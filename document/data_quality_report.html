@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>data_quality_report</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="data_quality_report_files/libs/clipboard/clipboard.min.js"></script>
+<script src="data_quality_report_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="data_quality_report_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="data_quality_report_files/libs/quarto-html/popper.min.js"></script>
+<script src="data_quality_report_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="data_quality_report_files/libs/quarto-html/anchor.min.js"></script>
+<link href="data_quality_report_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="data_quality_report_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="data_quality_report_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="data_quality_report_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="data_quality_report_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="gapminder-데이터-품질-점검-보고서" class="level1">
+<h1>Gapminder 데이터 품질 점검 보고서</h1>
+<ul>
+<li><strong>대상 파일:</strong> <code>data/gapminder.csv</code></li>
+<li><strong>점검 스크립트:</strong> <code>clean.R</code></li>
+<li><strong>정리 결과 파일:</strong> <code>data/gapminder_clean.csv</code></li>
+<li><strong>점검일:</strong> 2026-06-27</li>
+</ul>
+<hr>
+<section id="요약" class="level2">
+<h2 class="anchored" data-anchor-id="요약">1. 요약</h2>
+<p>데이터 품질이 <strong>매우 양호</strong>합니다. 결측치, 중복, 범위 이상치, 문자열 공백 문제가 전혀 발견되지 않았으며, 모든 국가가 동일한 수의 관측치를 가진 <strong>균형 패널(balanced panel)</strong> 구조입니다.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>항목</th>
+<th>결과</th>
+<th style="text-align: center;">판정</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>행 / 열</td>
+<td>1,704행 × 6열</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="even">
+<td>결측치(NA)</td>
+<td>0개</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="odd">
+<td>완전 중복 행</td>
+<td>0개</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="even">
+<td>(country, year) 키 중복</td>
+<td>0개</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="odd">
+<td>범위 이상치</td>
+<td>없음</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="even">
+<td>문자열 공백 / 빈값</td>
+<td>없음</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="odd">
+<td>패널 균형</td>
+<td>142개국 × 12관측치</td>
+<td style="text-align: center;">✅</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="데이터-구조-스키마" class="level2">
+<h2 class="anchored" data-anchor-id="데이터-구조-스키마">2. 데이터 구조 (스키마)</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>컬럼</th>
+<th>타입</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>country</code></td>
+<td>character</td>
+<td>국가명</td>
+</tr>
+<tr class="even">
+<td><code>year</code></td>
+<td>integer</td>
+<td>연도 (5년 간격)</td>
+</tr>
+<tr class="odd">
+<td><code>pop</code></td>
+<td>numeric</td>
+<td>인구</td>
+</tr>
+<tr class="even">
+<td><code>continent</code></td>
+<td>character</td>
+<td>대륙</td>
+</tr>
+<tr class="odd">
+<td><code>lifeExp</code></td>
+<td>numeric</td>
+<td>기대수명 (세)</td>
+</tr>
+<tr class="even">
+<td><code>gdpPercap</code></td>
+<td>numeric</td>
+<td>1인당 GDP</td>
+</tr>
+</tbody>
+</table>
+<p>기대 스키마와 모든 컬럼이 일치하며, 누락/추가 컬럼이 없습니다.</p>
+<hr>
+</section>
+<section id="결측치-점검" class="level2">
+<h2 class="anchored" data-anchor-id="결측치-점검">3. 결측치 점검</h2>
+<p>모든 컬럼의 결측치(NA) 개수가 <strong>0</strong>입니다.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">country</th>
+<th style="text-align: center;">year</th>
+<th style="text-align: center;">pop</th>
+<th style="text-align: center;">continent</th>
+<th style="text-align: center;">lifeExp</th>
+<th style="text-align: center;">gdpPercap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>총 결측치: 0개</strong></p>
+<hr>
+</section>
+<section id="중복-점검" class="level2">
+<h2 class="anchored" data-anchor-id="중복-점검">4. 중복 점검</h2>
+<ul>
+<li>완전 중복 행: <strong>0개</strong></li>
+<li>(country, year) 자연 키 중복: <strong>0개</strong></li>
+</ul>
+<p>각 국가-연도 조합이 유일하게 한 번씩만 등장합니다.</p>
+<hr>
+</section>
+<section id="수치형-컬럼-요약-및-범위-검증" class="level2">
+<h2 class="anchored" data-anchor-id="수치형-컬럼-요약-및-범위-검증">5. 수치형 컬럼 요약 및 범위 검증</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>통계량</th>
+<th>year</th>
+<th>pop</th>
+<th>lifeExp</th>
+<th>gdpPercap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Min</td>
+<td>1952</td>
+<td>60,010</td>
+<td>23.60</td>
+<td>241.2</td>
+</tr>
+<tr class="even">
+<td>1st Qu.</td>
+<td>1966</td>
+<td>2,794,000</td>
+<td>48.20</td>
+<td>1,202.1</td>
+</tr>
+<tr class="odd">
+<td>Median</td>
+<td>1980</td>
+<td>7,024,000</td>
+<td>60.71</td>
+<td>3,531.8</td>
+</tr>
+<tr class="even">
+<td>Mean</td>
+<td>1980</td>
+<td>29,600,000</td>
+<td>59.47</td>
+<td>7,215.3</td>
+</tr>
+<tr class="odd">
+<td>3rd Qu.</td>
+<td>1993</td>
+<td>19,590,000</td>
+<td>70.85</td>
+<td>9,325.5</td>
+</tr>
+<tr class="even">
+<td>Max</td>
+<td>2007</td>
+<td>1,319,000,000</td>
+<td>82.60</td>
+<td>113,523.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>범위 검증 결과</strong> — 모두 정상:</p>
+<ul>
+<li><code>year</code>: 모든 값이 <code>[1800, 2100]</code> 범위 내 ✅</li>
+<li><code>pop</code>: 모든 값이 <code>[0, Inf]</code> 범위 내 ✅</li>
+<li><code>lifeExp</code>: 모든 값이 <code>[0, 120]</code> 범위 내 ✅</li>
+<li><code>gdpPercap</code>: 모든 값이 <code>[0, Inf]</code> 범위 내 ✅</li>
+</ul>
+<hr>
+</section>
+<section id="범주형-컬럼-점검" class="level2">
+<h2 class="anchored" data-anchor-id="범주형-컬럼-점검">6. 범주형 컬럼 점검</h2>
+<p><strong>대륙별 관측치 분포:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>대륙</th>
+<th style="text-align: center;">관측치 수</th>
+<th style="text-align: center;">국가 수</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Africa</td>
+<td style="text-align: center;">624</td>
+<td style="text-align: center;">52</td>
+</tr>
+<tr class="even">
+<td>Americas</td>
+<td style="text-align: center;">300</td>
+<td style="text-align: center;">25</td>
+</tr>
+<tr class="odd">
+<td>Asia</td>
+<td style="text-align: center;">396</td>
+<td style="text-align: center;">33</td>
+</tr>
+<tr class="even">
+<td>Europe</td>
+<td style="text-align: center;">360</td>
+<td style="text-align: center;">30</td>
+</tr>
+<tr class="odd">
+<td>Oceania</td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>고유 국가 수:</strong> 142개</li>
+<li><strong>연도 범위:</strong> 1952 ~ 2007 (5년 간격, 고유 12개 연도)</li>
+<li><strong>패널 구조:</strong> 모든 국가가 동일하게 12개 관측치 보유 → <strong>균형 패널</strong> ✅</li>
+</ul>
+<hr>
+</section>
+<section id="문자열-공백-점검" class="level2">
+<h2 class="anchored" data-anchor-id="문자열-공백-점검">7. 문자열 공백 점검</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>컬럼</th>
+<th style="text-align: center;">앞뒤 공백</th>
+<th style="text-align: center;">빈 문자열</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>country</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td>continent</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="정리cleaning-작업-결과" class="level2">
+<h2 class="anchored" data-anchor-id="정리cleaning-작업-결과">8. 정리(Cleaning) 작업 결과</h2>
+<p><code>clean.R</code>은 점검 후 다음 정리 작업을 수행하여 <code>data/gapminder_clean.csv</code>로 저장했습니다.</p>
+<ul>
+<li>문자열 앞뒤 공백 제거 (해당 없음)</li>
+<li>완전 중복 행 제거: <strong>0행</strong></li>
+<li><code>country</code>, <code>year</code> 기준 정렬 적용</li>
+<li>최종 저장: <strong>1,704행</strong></li>
+</ul>
+<p>원본 데이터가 이미 깨끗하여 실질적인 내용 변화는 정렬뿐입니다.</p>
+<hr>
+</section>
+<section id="결론" class="level2">
+<h2 class="anchored" data-anchor-id="결론">9. 결론</h2>
+<p>Gapminder 데이터셋은 분석에 바로 사용 가능한 수준의 높은 품질을 갖추고 있습니다. 별도의 보정이나 결측치 처리 없이 통계 분석 및 시각화에 활용할 수 있습니다.</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

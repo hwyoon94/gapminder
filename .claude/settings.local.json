@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(& \"C:\\\\Program Files\\\\R\\\\R-4.6.0\\\\bin\\\\Rscript.exe\" \"c:\\\\Users\\\\hyewon\\\\gapminder\\\\clean.R\")"
+    ]
+  }
+}
